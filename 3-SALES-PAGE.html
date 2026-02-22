@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ Ultimate Productivity Planner — Notion Template</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #FF6B6B;
+    --yellow: #FFD93D;
+    --mint: #6BCB77;
+    --sky: #4D96FF;
+    --purple: #C77DFF;
+    --peach: #FFB347;
+    --bg: #FFFBF5;
+    --dark: #1A1A2E;
+    --card: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    background: linear-gradient(135deg, #fff9f0 0%, #fff0f8 50%, #f0f8ff 100%);
+    overflow: hidden;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    animation: float 8s ease-in-out infinite;
+  }
+  .blob-1 { width: 500px; height: 500px; background: var(--coral); top: -150px; left: -100px; animation-delay: 0s; }
+  .blob-2 { width: 400px; height: 400px; background: var(--sky); bottom: -100px; right: -80px; animation-delay: 2s; }
+  .blob-3 { width: 300px; height: 300px; background: var(--yellow); top: 50%; left: 50%; animation-delay: 4s; }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(20px, -20px) scale(1.05); }
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--dark);
+    font-weight: 600;
+    font-size: 13px;
+    padding: 6px 18px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 2px solid var(--dark);
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 8vw, 100px);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 20px;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+
+  .hero h1 span { color: var(--coral); }
+
+  .hero p {
+    font-size: 20px;
+    font-weight: 300;
+    max-width: 560px;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 40px;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+
+  .tag {
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 2px solid var(--dark);
+  }
+
+  .t1 { background: var(--coral); color: #fff; }
+  .t2 { background: var(--yellow); }
+  .t3 { background: var(--mint); color: #fff; }
+  .t4 { background: var(--sky); color: #fff; }
+  .t5 { background: var(--purple); color: #fff; }
+  .t6 { background: var(--peach); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION LABEL ── */
+  .section { padding: 80px 24px; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 50px;
+  }
+
+  /* ── PAGES GRID ── */
+  .pages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .page-card {
+    background: white;
+    border: 2.5px solid var(--dark);
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+  }
+
+  .page-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 6px 6px 0 var(--dark);
+  }
+
+  .page-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+  }
+
+  .pc-1::before { background: var(--coral); }
+  .pc-2::before { background: var(--yellow); }
+  .pc-3::before { background: var(--mint); }
+  .pc-4::before { background: var(--sky); }
+  .pc-5::before { background: var(--purple); }
+  .pc-6::before { background: var(--peach); }
+
+  .page-icon { font-size: 36px; margin-bottom: 14px; }
+  .page-card h3 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .page-card p { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 16px; }
+
+  .features-list { list-style: none; }
+  .features-list li {
+    font-size: 13px;
+    color: #444;
+    padding: 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .features-list li::before {
+    content: '✓';
+    font-weight: 700;
+    font-size: 12px;
+    width: 18px;
+    height: 18px;
+    background: var(--mint);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: white;
+  }
+
+  /* ── NOTION MOCKUPS ── */
+  .mockup-section {
+    background: linear-gradient(135deg, #1A1A2E 0%, #16213e 100%);
+    padding: 80px 24px;
+    color: white;
+  }
+
+  .mockup-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .notion-mockup {
+    background: #ffffff0d;
+    border: 1px solid #ffffff20;
+    border-radius: 16px;
+    padding: 24px;
+    font-size: 13px;
+  }
+
+  .notion-mockup.full { grid-column: 1 / -1; }
+
+  .notion-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #ffffff15;
+  }
+
+  .notion-emoji { font-size: 28px; }
+  .notion-title { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; }
+  .notion-subtitle { font-size: 12px; color: #aaa; margin-top: 2px; }
+
+  .notion-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid #ffffff08;
+    color: #ccc;
+  }
+
+  .notion-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .progress-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: #ffffff15;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .progress-fill { height: 100%; border-radius: 999px; }
+
+  .notion-chip {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .habit-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #ffffff08;
+    color: #ccc;
+  }
+
+  .habit-checks { display: flex; gap: 5px; }
+  .check-box {
+    width: 20px; height: 20px;
+    border-radius: 4px;
+    border: 1px solid #ffffff30;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+  }
+  .check-box.done { background: var(--mint); border-color: var(--mint); }
+
+  /* ── VISION BOARD MOCK ── */
+  .vision-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .vision-card {
+    border-radius: 10px;
+    padding: 14px 10px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+  }
+
+  /* ── WHAT'S INSIDE ── */
+  .inside-section { padding: 80px 24px; background: var(--dark); color: white; }
+  .inside-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 50px;
+  }
+  .inside-item {
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 16px;
+    border: 1px solid #ffffff15;
+    transition: border-color 0.2s;
+  }
+  .inside-item:hover { border-color: #ffffff50; }
+  .inside-item .num {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .inside-item p { font-size: 14px; color: #aaa; }
+
+
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 60px 24px;
+    background: linear-gradient(135deg, #FFD93D20, #FF6B6B20, #4D96FF20);
+    border-top: 2px solid #00000010;
+  }
+  .footer h2 { font-family: 'Fraunces', serif; font-size: 40px; font-weight: 900; margin-bottom: 16px; }
+  .footer p { color: #666; font-size: 16px; max-width: 480px; margin: 0 auto 30px; }
+  .cta-btn {
+    display: inline-block;
+    background: var(--dark);
+    color: white;
+    padding: 16px 40px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    border: 2px solid var(--dark);
+    transition: background 0.2s, color 0.2s;
+  }
+  .cta-btn:hover { background: var(--coral); border-color: var(--coral); }
+
+  /* DIVIDER */
+  .divider {
+    height: 3px;
+    background: linear-gradient(90deg, var(--coral), var(--yellow), var(--mint), var(--sky), var(--purple));
+  }
+
+  @media (max-width: 640px) {
+    .mockup-grid { grid-template-columns: 1fr; }
+    .notion-mockup.full { grid-column: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div style="position:relative;z-index:1;">
+    <div class="badge">✨ Notion Template 2025</div>
+    <h1>Ultimate<br><span>Productivity</span><br>Planner</h1>
+    <p>A vibrant, all-in-one Notion system for students, entrepreneurs, and dreamers ready to crush their goals.</p>
+    <div class="hero-tags">
+      <span class="tag t1">📅 Daily Planner</span>
+      <span class="tag t2">📊 Weekly Overview</span>
+      <span class="tag t3">🎯 Goal Tracker</span>
+      <span class="tag t4">💸 Finance Tracker</span>
+      <span class="tag t5">🔥 Habit Tracker</span>
+      <span class="tag t6">🌈 Vision Board</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PAGES OVERVIEW -->
+<section style="padding: 80px 24px; max-width: 1100px; margin: 0 auto;">
+  <p class="section-label">What's inside</p>
+  <h2 class="section-title">6 Powerful Pages,<br>One Beautiful System</h2>
+  <div class="pages-grid">
+
+    <div class="page-card pc-1">
+      <div class="page-icon">📅</div>
+      <h3>Daily Planner</h3>
+      <p>Start every morning with intention. Plan your tasks, time-blocks, and energy levels.</p>
+      <ul class="features-list">
+        <li>Morning & evening routine checklist</li>
+        <li>Priority task matrix (urgent/important)</li>
+        <li>Time-block schedule</li>
+        <li>Daily mood + energy tracker</li>
+        <li>Daily wins & gratitude log</li>
+      </ul>
+    </div>
+
+    <div class="page-card pc-2">
+      <div class="page-icon">📊</div>
+      <h3>Weekly Overview</h3>
+      <p>Zoom out and see the full picture. Plan your week and review what worked.</p>
+      <ul class="features-list">
+        <li>7-day visual calendar board</li>
+        <li>Top 3 weekly priorities</li>
+        <li>Project & deadline tracker</li>
+        <li>Weekly review template</li>
+        <li>Next week prep section</li>
+      </ul>
+    </div>
+
+    <div class="page-card pc-3">
+      <div class="page-icon">🎯</div>
+      <h3>Goal Tracker</h3>
+      <p>Turn dreams into done. Set quarterly, monthly, and weekly goals with progress tracking.</p>
+      <ul class="features-list">
+        <li>Vision → Goal → Action breakdown</li>
+        <li>Quarterly goal board</li>
+        <li>Milestone & deadline tracking</li>
+        <li>Progress percentage bars</li>
+        <li>Reflection & lessons learned</li>
+      </ul>
+    </div>
+
+    <div class="page-card pc-4">
+      <div class="page-icon">💸</div>
+      <h3>Finance Tracker</h3>
+      <p>Know exactly where your money goes. Track income, expenses, and savings goals.</p>
+      <ul class="features-list">
+        <li>Monthly income tracker</li>
+        <li>Expense categories log</li>
+        <li>Savings goals board</li>
+        <li>Side hustle income section</li>
+        <li>Budget vs actual summary</li>
+      </ul>
+    </div>
+
+    <div class="page-card pc-5">
+      <div class="page-icon">🔥</div>
+      <h3>Habit Tracker</h3>
+      <p>Build habits that stick. Track streaks, consistency, and celebrate your wins.</p>
+      <ul class="features-list">
+        <li>Monthly habit grid (30 days)</li>
+        <li>Streak counter & best streak</li>
+        <li>Morning & night routine habits</li>
+        <li>Habit score & consistency %</li>
+        <li>Notes for habit stacking</li>
+      </ul>
+    </div>
+
+    <div class="page-card pc-6">
+      <div class="page-icon">🌈</div>
+      <h3>Vision Board</h3>
+      <p>See your dream life daily. Add images, affirmations, and goals in a beautiful layout.</p>
+      <ul class="features-list">
+        <li>Life areas (career, health, love, travel)</li>
+        <li>Affirmation gallery</li>
+        <li>Dream lifestyle collage</li>
+        <li>My "why" statement section</li>
+        <li>5-year vision timeline</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NOTION MOCKUPS -->
+<section class="mockup-section">
+  <div style="max-width:1100px; margin: 0 auto;">
+    <p class="section-label" style="color: #aaa;">Live preview</p>
+    <h2 class="section-title" style="color:white; margin-bottom: 40px;">Looks Beautiful<br>Inside Notion ✨</h2>
+    <div class="mockup-grid">
+
+      <!-- Daily Planner -->
+      <div class="notion-mockup">
+        <div class="notion-header">
+          <span class="notion-emoji">📅</span>
+          <div>
+            <div class="notion-title">Daily Planner</div>
+            <div class="notion-subtitle">Sunday, Feb 22 · Energy: ⚡⚡⚡</div>
+          </div>
+        </div>
+        <div class="notion-row">
+          <div class="notion-dot" style="background:var(--coral)"></div>
+          <span style="flex:1">Finish client proposal</span>
+          <span class="notion-chip" style="background:#FF6B6B20; color:var(--coral)">🔴 High</span>
+        </div>
+        <div class="notion-row">
+          <div class="notion-dot" style="background:var(--yellow)"></div>
+          <span style="flex:1">Post on Instagram Reels</span>
+          <span class="notion-chip" style="background:#FFD93D20; color:#c8a200">🟡 Med</span>
+        </div>
+        <div class="notion-row">
+          <div class="notion-dot" style="background:var(--mint)"></div>
+          <span style="flex:1">30 min study block</span>
+          <span class="notion-chip" style="background:#6BCB7720; color:var(--mint)">🟢 Low</span>
+        </div>
+        <div class="notion-row">
+          <div class="notion-dot" style="background:var(--sky)"></div>
+          <span style="flex:1">Review finances</span>
+          <span class="notion-chip" style="background:#4D96FF20; color:var(--sky)">🔵 Done</span>
+        </div>
+        <div style="margin-top:16px; color:#aaa; font-size:12px;">🌟 Today's Win:</div>
+        <div style="color:#ccc; font-size:13px; margin-top:4px; font-style:italic;">"Shipped the landing page — feeling unstoppable!"</div>
+      </div>
+
+      <!-- Goal Tracker -->
+      <div class="notion-mockup">
+        <div class="notion-header">
+          <span class="notion-emoji">🎯</span>
+          <div>
+            <div class="notion-title">Goal Tracker</div>
+            <div class="notion-subtitle">Q1 2025 · 3 Active Goals</div>
+          </div>
+        </div>
+        <div style="color:#aaa; font-size:12px; margin-bottom:8px;">LAUNCH NOTION TEMPLATE SHOP</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:72%; background:var(--coral)"></div></div>
+        <div style="color:#888; font-size:11px; margin-top:3px; margin-bottom:14px;">72% complete · Due March 31</div>
+
+        <div style="color:#aaa; font-size:12px; margin-bottom:8px;">GROW TO 1K FOLLOWERS</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:48%; background:var(--yellow)"></div></div>
+        <div style="color:#888; font-size:11px; margin-top:3px; margin-bottom:14px;">48% · 480 / 1000 followers</div>
+
+        <div style="color:#aaa; font-size:12px; margin-bottom:8px;">SAVE $2,000 EMERGENCY FUND</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:35%; background:var(--mint)"></div></div>
+        <div style="color:#888; font-size:11px; margin-top:3px;">35% · $700 saved</div>
+      </div>
+
+      <!-- Habit Tracker -->
+      <div class="notion-mockup">
+        <div class="notion-header">
+          <span class="notion-emoji">🔥</span>
+          <div>
+            <div class="notion-title">Habit Tracker</div>
+            <div class="notion-subtitle">February 2025 · Week 3</div>
+          </div>
+        </div>
+        <div class="habit-row">
+          <span>💧 Drink 2L water</span>
+          <div class="habit-checks">
+            <div class="check-box done">✓</div>
+            <div class="check-box done">✓</div>
+            <div class="check-box done">✓</div>
+            <div class="check-box done">✓</div>
+            <div class="check-box done">✓</div>
+            <div class="check-box">·</div>
+            <div class="check-box">·</div>
+          </div>
+        </div>
+        <div class="habit-row">
+          <span>📚 Read 20 mins</span>
+          <div class="habit-checks">
+            <div class="check-box done">✓</div>
+            <div class="check-box done">✓</div>
+            <div class="check-box">·</div>
+            <div class="check-box done">✓</div>
+            <div class="check-box done">✓</div>
+            <div class="check-box done">✓</div>
+            <div class="check-box">·</div>
+          </div>
+        </div>
+        <div class="habit-row">
+          <span>🏃 Move body</span>
+          <div class="habit-checks">
+            <div class="check-box done">✓</div>
+            <div class="check-box">·</div>
+            <div class="check-box done">✓</div>
+            <div class="check-box done">✓</div>
+            <div class="check-box">·</div>
+            <div class="check-box done">✓</div>
+            <div class="check-box done">✓</div>
+          </div>
+        </div>
+        <div class="habit-row">
+          <span>🧘 Meditate</span>
+          <div class="habit-checks">
+            <div class="check-box done">✓</div>
+            <div class="check-box done">✓</div>
+            <div class="check-box done">✓</div>
+            <div class="check-box">·</div>
+            <div class="check-box done">✓</div>
+            <div class="check-box done">✓</div>
+            <div class="check-box done">✓</div>
+          </div>
+        </div>
+        <div style="margin-top:12px; color:#aaa; font-size:12px;">🔥 Best streak: 12 days · This month: 85%</div>
+      </div>
+
+      <!-- Finance -->
+      <div class="notion-mockup">
+        <div class="notion-header">
+          <span class="notion-emoji">💸</span>
+          <div>
+            <div class="notion-title">Finance Tracker</div>
+            <div class="notion-subtitle">February 2025</div>
+          </div>
+        </div>
+        <div class="notion-row" style="font-weight:600; color:#fff;">
+          <span style="flex:1">Income (Total)</span>
+          <span style="color:var(--mint)">+ $2,850</span>
+        </div>
+        <div class="notion-row">
+          <span style="flex:1; color:#aaa">9-5 Job</span>
+          <span style="color:#ccc">$2,000</span>
+        </div>
+        <div class="notion-row">
+          <span style="flex:1; color:#aaa">Notion Templates</span>
+          <span style="color: var(--yellow)">$500</span>
+        </div>
+        <div class="notion-row">
+          <span style="flex:1; color:#aaa">Freelance</span>
+          <span style="color:#ccc">$350</span>
+        </div>
+        <div class="notion-row" style="margin-top:8px; font-weight:600; color:#fff;">
+          <span style="flex:1">Expenses</span>
+          <span style="color:var(--coral)">- $1,640</span>
+        </div>
+        <div class="notion-row">
+          <span style="flex:1; color:#aaa">Rent & Bills</span>
+          <span style="color:#ccc">$1,100</span>
+        </div>
+        <div class="notion-row">
+          <span style="flex:1; color:#aaa">Food & Fun</span>
+          <span style="color:#ccc">$540</span>
+        </div>
+        <div style="margin-top:12px; padding:10px; background:#6BCB7715; border-radius:8px; color:var(--mint); font-size:13px; font-weight:600;">
+          💰 Saved this month: $1,210
+        </div>
+      </div>
+
+      <!-- Vision Board -->
+      <div class="notion-mockup full">
+        <div class="notion-header">
+          <span class="notion-emoji">🌈</span>
+          <div>
+            <div class="notion-title">Vision Board — My Dream Life</div>
+            <div class="notion-subtitle">My why · My goals · My future self</div>
+          </div>
+        </div>
+        <div style="color:#aaa; font-size:13px; font-style:italic; margin-bottom:16px; border-left: 3px solid var(--purple); padding-left: 12px;">
+          "I am building a life that excites me every single morning. Freedom, creativity, and abundance are my birthright."
+        </div>
+        <div class="vision-grid">
+          <div class="vision-card" style="background: linear-gradient(135deg,#FF6B6B,#FF8E53);">💼 Dream Career<br><small style="opacity:.8; font-weight:300">Full-time creator</small></div>
+          <div class="vision-card" style="background: linear-gradient(135deg,#4D96FF,#845EF7);">🌍 Travel Goals<br><small style="opacity:.8; font-weight:300">Bali, Tokyo, Italy</small></div>
+          <div class="vision-card" style="background: linear-gradient(135deg,#6BCB77,#38d9a9);">💪 Health & Body<br><small style="opacity:.8; font-weight:300">Strong & energized</small></div>
+          <div class="vision-card" style="background: linear-gradient(135deg,#FFD93D,#FF922B);">🏡 Dream Home<br><small style="opacity:.8; font-weight:300">Cozy aesthetic apartment</small></div>
+          <div class="vision-card" style="background: linear-gradient(135deg,#C77DFF,#FF6B9D);">💕 Relationships<br><small style="opacity:.8; font-weight:300">Deep, joyful connections</small></div>
+          <div class="vision-card" style="background: linear-gradient(135deg,#63e6be,#4D96FF);">📚 Learning<br><small style="opacity:.8; font-weight:300">Always growing</small></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="inside-section">
+  <div style="max-width:1100px; margin: 0 auto;">
+    <p class="section-label" style="color:#aaa;">By the numbers</p>
+    <h2 class="section-title" style="color:white;">Everything You Get</h2>
+    <div class="inside-grid">
+      <div class="inside-item"><div class="num" style="color:var(--coral)">6</div><p>Linked Pages</p></div>
+      <div class="inside-item"><div class="num" style="color:var(--yellow)">50+</div><p>Prebuilt Sections</p></div>
+      <div class="inside-item"><div class="num" style="color:var(--mint)">30</div><p>Habit Tracking Days</p></div>
+      <div class="inside-item"><div class="num" style="color:var(--sky)">12</div><p>Finance Categories</p></div>
+      <div class="inside-item"><div class="num" style="color:var(--purple)">∞</div><p>Goal Entries</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <h2>Your Dream Life Starts Here ✨</h2>
+  <p>Everything you need to plan your days, crush your goals, build better habits, and design the life you want — all in one beautiful Notion system.</p>
+  <div style="margin-top:40px; font-size:13px; color:#aaa;">Made with 💛 · Notion Productivity Planner</div>
+</footer>
+
+</body>
+</html>
